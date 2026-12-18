@@ -2,6 +2,13 @@ node_modules/
 dist/
 .raycast/
 raycast-env.d.ts
+.env*
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 *.log
 coverage/

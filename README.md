@@ -43,7 +43,7 @@ Capture web content for Raycast Quicklinks and turn them into clean, structured 
    npm install
    npm run build
    ```
-2. In Raycast, run **Import Extension** and select `/Users/taheny/vault/quickbrief` (or run `npm run dev` for live development).
+2. In Raycast, run **Import Extension** and select this repository's directory (or run `npm run dev` for live development).
 3. Open **QuickBrief → Extension Preferences** to choose your **Summarization Mode**, **AI Provider**, **Summary Style**, and optional **Markdown Export Folder**.
 
 ## Development & Verification
