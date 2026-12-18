@@ -1,0 +1,321 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "quickbrief",
+  "title": "QuickBrief",
+  "description": "Capture web content for Raycast Quicklinks and summarize it with Pensiv-style AI briefs—automatically, by tag, or on demand.",
+  "icon": "extension-icon.png",
+  "author": "miketaheny",
+  "private": true,
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity",
+    "Web"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "browse-quicklinks",
+      "title": "Browse Quicklinks",
+      "subtitle": "QuickBrief",
+      "description": "Search saved Quicklinks, read Pensiv-style AI briefs, manage tags, and export to Markdown.",
+      "mode": "view"
+    },
+    {
+      "name": "capture-quicklink",
+      "title": "Capture Quicklink",
+      "subtitle": "QuickBrief",
+      "description": "Add a Quicklink pre-filled from the active browser tab or clipboard, tag it, and capture an AI brief.",
+      "mode": "view"
+    },
+    {
+      "name": "quick-capture-tab",
+      "title": "Quick Capture Active Tab",
+      "subtitle": "QuickBrief",
+      "description": "One-keystroke capture of the active browser tab (or clipboard link) with automatic AI summarization when eligible.",
+      "mode": "no-view"
+    },
+    {
+      "name": "import-quicklinks",
+      "title": "Import Quicklinks",
+      "subtitle": "QuickBrief",
+      "description": "Import Quicklinks from Raycast JSON, browser bookmarks, CSV, or plain URL lists with preview and bulk tagging.",
+      "mode": "view"
+    },
+    {
+      "name": "sync-and-summarize",
+      "title": "Sync & Summarize Background",
+      "subtitle": "QuickBrief",
+      "description": "Automatically capture and summarize pending or stale Quicklinks matching your summarization mode.",
+      "mode": "no-view",
+      "interval": "1h"
+    },
+    {
+      "name": "quicklink-digest",
+      "title": "Quicklink Digest",
+      "subtitle": "QuickBrief",
+      "description": "Generate a daily, weekly, or monthly Markdown digest across recently summarized Quicklinks.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "summarizationMode",
+      "title": "Summarization Mode",
+      "description": "Choose when QuickBrief automatically summarizes captured Quicklinks.",
+      "type": "dropdown",
+      "required": true,
+      "default": "by-tag",
+      "data": [
+        {
+          "title": "All quicklinks automatically",
+          "value": "all"
+        },
+        {
+          "title": "By tag (only matching tags)",
+          "value": "by-tag"
+        },
+        {
+          "title": "Manual only",
+          "value": "manual"
+        }
+      ]
+    },
+    {
+      "name": "autoSummarizeTags",
+      "title": "Auto-Summarize Tags",
+      "description": "Comma-separated tags that trigger automatic summarization when mode is 'By tag' (case-insensitive).",
+      "type": "textfield",
+      "required": false,
+      "default": "read, research, digest, ai",
+      "placeholder": "read, research, digest, ai"
+    },
+    {
+      "name": "aiProvider",
+      "title": "AI Provider",
+      "description": "AI provider used to generate Quicklink briefs. Cloud providers are only called when selected and configured.",
+      "type": "dropdown",
+      "required": true,
+      "default": "raycast-ai",
+      "data": [
+        {
+          "title": "Raycast AI",
+          "value": "raycast-ai"
+        },
+        {
+          "title": "OpenAI (or OpenAI-Compatible)",
+          "value": "openai"
+        },
+        {
+          "title": "Anthropic Claude",
+          "value": "anthropic"
+        },
+        {
+          "title": "Google Gemini",
+          "value": "gemini"
+        },
+        {
+          "title": "Local Ollama",
+          "value": "ollama"
+        }
+      ]
+    },
+    {
+      "name": "aiModel",
+      "title": "Provider Model",
+      "description": "Optional model override (defaults: gpt-4o-mini, claude-3-5-sonnet-latest, gemini-2.5-flash, llama3.2).",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "Leave blank for provider default"
+    },
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "API key for OpenAI, Anthropic, or Google Gemini. Not needed for Raycast AI or local Ollama.",
+      "type": "password",
+      "required": false,
+      "placeholder": "sk-... / AIza..."
+    },
+    {
+      "name": "customBaseUrl",
+      "title": "Custom Base URL",
+      "description": "Optional custom endpoint for OpenAI-compatible APIs or local Ollama (default Ollama: http://127.0.0.1:11434).",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "http://127.0.0.1:11434"
+    },
+    {
+      "name": "summaryStyle",
+      "title": "Summary Style",
+      "description": "Structure and tone for generated AI briefs.",
+      "type": "dropdown",
+      "required": true,
+      "default": "pensiv-brief",
+      "data": [
+        {
+          "title": "Structured Brief (Pensiv-style)",
+          "value": "pensiv-brief"
+        },
+        {
+          "title": "Concise (3-5 bullets + TL;DR)",
+          "value": "concise"
+        },
+        {
+          "title": "Detailed Deep Dive",
+          "value": "detailed"
+        },
+        {
+          "title": "Action-Oriented (Decisions & Tasks)",
+          "value": "action-items"
+        },
+        {
+          "title": "Technical (APIs, Commands & Caveats)",
+          "value": "technical"
+        },
+        {
+          "title": "Custom Prompt Template",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+      "name": "customPrompt",
+      "title": "Custom Prompt Template",
+      "description": "Instructions appended when Summary Style is set to Custom Prompt Template.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "Focus on key metrics, risks, and open questions..."
+    },
+    {
+      "name": "outputLanguage",
+      "title": "Output Language",
+      "description": "Language for generated summaries (e.g. 'Match Source', 'English', 'Spanish', 'Japanese').",
+      "type": "textfield",
+      "required": false,
+      "default": "Match Source",
+      "placeholder": "Match Source"
+    },
+    {
+      "name": "autoTagFromSummary",
+      "title": "Auto-Tag from AI Summary",
+      "label": "Attach AI-suggested tags automatically",
+      "description": "Automatically attach relevant lowercase tags suggested by AI during summarization.",
+      "type": "checkbox",
+      "required": false,
+      "default": false
+    },
+    {
+      "name": "preferBrowserExtension",
+      "title": "Browser Extension Capture",
+      "label": "Prefer Raycast Browser Extension for page capture",
+      "description": "Use rendered/authenticated DOM from the active browser tab when available, falling back to direct HTTP fetch.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "defaultCaptureTags",
+      "title": "Default Capture Tags",
+      "description": "Comma-separated tags automatically applied on 1-keystroke Quick Capture Active Tab.",
+      "type": "textfield",
+      "required": false,
+      "default": "inbox",
+      "placeholder": "inbox, read"
+    },
+    {
+      "name": "autoRefreshStale",
+      "title": "Auto-Refresh Stale Summaries",
+      "description": "Automatically re-capture and re-summarize eligible Quicklinks in the background after this age.",
+      "type": "dropdown",
+      "required": false,
+      "default": "never",
+      "data": [
+        {
+          "title": "Never",
+          "value": "never"
+        },
+        {
+          "title": "24 hours",
+          "value": "24h"
+        },
+        {
+          "title": "7 days",
+          "value": "7d"
+        },
+        {
+          "title": "30 days",
+          "value": "30d"
+        }
+      ]
+    },
+    {
+      "name": "excludedDomains",
+      "title": "Excluded Domains / Patterns",
+      "description": "Comma-separated domains or URL patterns never sent to AI or auto-captured.",
+      "type": "textfield",
+      "required": false,
+      "default": "localhost, 127.0.0.1, *.local",
+      "placeholder": "localhost, 127.0.0.1, *.local, intranet.corp"
+    },
+    {
+      "name": "maxContentLength",
+      "title": "Max Captured Content Length",
+      "description": "Maximum captured characters sent to AI to keep summarization fast and predictable.",
+      "type": "dropdown",
+      "required": false,
+      "default": "24000",
+      "data": [
+        {
+          "title": "12k characters (Fast)",
+          "value": "12000"
+        },
+        {
+          "title": "24k characters (Balanced)",
+          "value": "24000"
+        },
+        {
+          "title": "48k characters (Deep)",
+          "value": "48000"
+        }
+      ]
+    },
+    {
+      "name": "markdownExportFolder",
+      "title": "Markdown Export Folder",
+      "description": "Optional local directory for 1-click Markdown export with YAML frontmatter.",
+      "type": "directory",
+      "required": false
+    },
+    {
+      "name": "includeActionItems",
+      "title": "Action Items",
+      "label": "Include Action Items / Suggested Follow-ups",
+      "description": "Ask AI to extract explicit action items and suggested follow-ups when supported by the source.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.7",
+    "@raycast/utils": "^2.2.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.11",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}
